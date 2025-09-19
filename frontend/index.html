@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realtime Agent Steering System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🤖 Realtime Agent Steering System</h1>
+            <div class="connection-status" id="connectionStatus">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Disconnected</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chat Interface -->
+            <section class="chat-section">
+                <div class="chat-container">
+                    <!-- Status Bar -->
+                    <div class="status-bar">
+                        <div class="current-node">
+                            <span class="spinner" id="spinner" style="display: none;"></span>
+                            <span id="currentNode">Ready</span>
+                        </div>
+                        <button id="stopBtn" class="btn-stop" disabled>Stop</button>
+                    </div>
+
+                    <!-- Messages Area -->
+                    <div class="messages-area" id="messagesArea">
+                        <div class="welcome-message">
+                            <h3>Welcome! 👋</h3>
+                            <p>Start by typing a query below. While the agent is running, you can send additional guidance at any time to adjust its direction.</p>
+                        </div>
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="input-area">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            placeholder="Type your query or guidance..."
+                            autocomplete="off"
+                        />
+                        <button id="sendBtn" class="btn-send">Send</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workflow Visualization (Simplified) -->
+            <section class="workflow-section">
+                <div class="workflow-nodes" id="workflowNodes">
+                    <div class="workflow-node" data-node="planning">Planning</div>
+                    <div class="workflow-node" data-node="researching">Research</div>
+                    <div class="workflow-node" data-node="executing">Execute</div>
+                    <div class="workflow-node" data-node="generating_report">Report</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
